@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drumline · Vibration listening for ants and hidden insect pests · Oasis Agritech</title>
+<meta name="description" content="A contact pickup that hears vibration travelling through wood. First job: detect carpenter-ant alarm drumming and replay it to other ants. Next: listen for red palm weevil larvae inside date palms. Try the lab in your browser.">
+<meta name="theme-color" content="#15122e">
+<meta property="og:title" content="Drumline · Oasis Agritech">
+<meta property="og:description" content="Ants are talking. A vibration instrument that listens to ants first, and to hidden insect pests next.">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  .lab-frame { width: 100%; height: 1180px; border: 1px solid var(--line); border-radius: var(--radius-l); background: #15110d; display: block; }
+  .ladder { width: 100%; border-collapse: collapse; }
+  .ladder td, .ladder th { padding: .8rem .9rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .ladder th { color: var(--sand-dim); font-weight: 500; font-size: var(--step--1); }
+  .ladder td:first-child { font-family: var(--display); white-space: nowrap; }
+  @media (max-width: 720px) { .lab-frame { height: 1500px; } }
+</style>
+<script type="module" src="./hero.js"></script>
+<script type="module">
+  import { renderBom, renderFiles } from "/assets/js/kit.js";
+  renderBom("./kit/", document.getElementById("bom"), { variantSelect: document.getElementById("variant"), noteEl: document.getElementById("variant-note"),
+    notes: {"Ant bench kit": "<strong>For the first ant study and for learning the instrument.</strong>Two piezo pickups record the bridge and its frame at the same time, so a table knock can be told apart from an ant. The exciter replays recordings into a second bridge. Replay level still needs a one-off calibration against a vibrometer.", "Palm probe kit (field study)": "<strong>For a red palm weevil field study with a grower partner. Not a diagnostic tool.</strong>A waveguide pinned into the trunk carries larval feeding sounds to the sensor. Ratings mean activity that warrants inspection, until a pilot against dissected or inspected trees shows how often that is true."} });
+  renderFiles("./kit/", document.getElementById("files"));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#products">Products</a>
+    <a class="optional" href="/products/ptadsp/">PTADSP</a>
+    <a class="optional" href="/products/chicken/">Poultry</a>
+    <a href="/products/drumline/" aria-current="page">Drumline</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div>
+      <p class="stage" style="--dot:#7b3fe4">Concept · software lab working</p>
+      <h1>Drumline</h1>
+      <p class="lede">Ants are talking. When a carpenter ant is disturbed it drums on the wood, and its nestmates freeze or run. Drumline listens to that vibration through the wood, names it, and replays it to other ants to check the translation.</p>
+      <p class="muted">The same instrument is the base for finding insect pests that hide inside plants and timber. First pest target: <strong>red palm weevil</strong> larvae feeding inside date palm trunks.</p>
+      <p class="muted">An ant bench kit costs about <strong>$245–480</strong> in parts; a palm probe kit about <strong>$245–460</strong> plus a quoted vibration sensor. The lab below runs in your browser now with simulated ants, or with a $5 piezo pickup pressed to a strip of wood.</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#lab">Try the lab</a>
+        <a class="btn" href="#pests">Pest detection</a>
+      </div>
+    </div>
+    <div class="viewer" id="viewer" aria-label="Animation: a simulated ant drums on a wooden strip and the vibration trace below shows the detected burst.">
+      <canvas id="hero-canvas"></canvas>
+      <span class="hint">Simulated drumming · not a recording</span>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><a href="#lab">Lab</a><a href="#rules">How it decides</a><a href="#translate">Earning a word</a><a href="#pests">Pest detection</a><a href="#build">Build kit</a><a href="#wiring">Wiring</a><a href="#software">Software</a><a href="#study">First study</a><a href="#limits">Limits</a></div>
+  </nav>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="section-head">
+      <h2 id="lab-title">Drumline Lab</h2>
+      <p>Click an ant on Bridge 1 and it drums. The detector reads the pulse timing and names the burst. Record it, replay it to the ants on Bridge 2, or run a blinded trial: the lab secretly plays the clip, matched artificial taps or silence, and you score what the ants did before it reveals which. Switch to <em>Real wood (mic)</em> to listen through a piezo pickup.</p>
+    </div>
+    <iframe class="lab-frame" src="./lab/" title="Drumline Lab: simulated ant drumming, detector, recorder and blinded trials" allow="microphone" loading="lazy"></iframe>
+    <p class="muted small" style="margin-top:.8rem">Everything stays in your browser. The ants in the lab follow a simple model written to test the instrument; it is not data about real ants. <a href="./lab/" target="_blank" rel="noopener">Open the lab full screen</a>.</p>
+  </section>
+
+  <section class="section wrap" id="rules" aria-labelledby="rules-title">
+    <div class="section-head"><h2 id="rules-title">How it decides</h2><p>The detector uses timing alone, so anyone can see why it fired. The same rule, with different settings, is what published field work used to hear red palm weevil larvae.</p></div>
+    <ol class="steps">
+      <li><div><h3>Follow the envelope</h3><p>Track the peak size of the vibration over the last 3 ms, sample by sample.</p></div></li>
+      <li><div><h3>Pick the pulses</h3><p>A pulse starts when the envelope rises through the threshold. It must fall below 60 % of the threshold before the next one counts, and pulses closer than 8 ms are merged.</p></div></li>
+      <li><div><h3>Group them into bursts</h3><p>Pulses spaced between 15 and 80 ms apart join one burst. A longer gap closes it. Ant preset: at least 4 pulses. Palm weevil preset: 7 to 200 impulses less than 25 ms apart.</p></div></li>
+      <li><div><h3>Name only what is earned</h3><p>The caption says <em>simulated</em> or <em>live input, unverified</em> until video and playback trials back it up. Every burst is saved as a numbered clip.</p></div></li>
+      <li><div><h3>Ask the receivers, blind</h3><p>Replays go to a separate bridge. The scorer does not know whether drumming, matched taps or silence was played until the score is saved.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="translate" aria-labelledby="translate-title">
+    <div class="two-col">
+      <div>
+        <h2 id="translate-title">Earning a word</h2>
+        <p class="muted">Carpenter ants that heard a recorded alarm drum through a wooden floor froze or ran faster, without ever meeting the disturbance (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11824887/">Renyard and Gries</a>). That makes <em>alarm</em> a defensible first translation. Each step up the ladder needs its own evidence.</p>
+        <p class="muted">Next questions: does the signal mean <em>hide</em>, measured with a shelter in the arena? And do ants warn each other before rain? Leaf-cutter ants speed up when humidity rises and raindrops strike nearby (<a href="https://doi.org/10.1007/s00040-018-0605-z">Farji-Brener et al.</a>); an ant-to-ant rain warning has not been shown.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="ladder">
+          <thead><tr><th>Screen says</th><th>Evidence that earns it</th></tr></thead>
+          <tbody>
+            <tr><td>Vibration detected</td><td>The pickup recorded a pulse above the bench noise.</td></tr>
+            <tr><td>Ant drumming</td><td>Synchronised video shows an identified worker drumming at that moment.</td></tr>
+            <tr><td>Alarm drumming</td><td>Playback changes nestmates' behaviour across recordings and colonies.</td></tr>
+            <tr><td>Hide</td><td>Receivers consistently enter shelter after this signal and not after controls.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="pests" aria-labelledby="pests-title">
+    <div class="section-head">
+      <h2 id="pests-title">From ants to hidden pests</h2>
+      <p>Red palm weevil larvae feed inside the trunk, and a palm often shows symptoms only when it is too late. Their feeding makes trains of short impulses that travel through the trunk, the same kind of signal Drumline already counts.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="muted">In Saudi date orchards, 120-second recordings through a drill-bit waveguide rated each tree by its rate of insect sound bursts: low below 0.02 per second, medium up to 0.06, high above. All 3 uninfested trees rated low; 26 of 29 infested trees rated medium or high (<a href="https://www.ars.usda.gov/ARSUserFiles/3559/publications/redpalmweevil16jee.pdf">Mankin et al. 2016</a>). Burst timing even separated red palm weevil from <em>Oryctes</em> beetles in offshoots.</p>
+        <p class="muted">Other teams report software sensitivity around 80 %, falling to about a third in the earliest weeks of infestation (<a href="https://consensus.app/papers/details/w:cd326bcf-7e44-4a29-ab78-3071f9c6c23b/">Hetzroni et al. 2016</a>). Wind is the main source of false alarms in the field.</p>
+        <p class="muted">The decision Drumline supports: <strong>should a specialist inspect this tree now?</strong> Its rating will read <em>activity that warrants inspection</em>, never <em>infested</em>, until an Egyptian pilot shows how often that is true.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Setting</th><th>Ant bridge</th><th>Palm probe</th></tr></thead>
+          <tbody>
+            <tr><td>Sample rate</td><td>8 kHz in the lab</td><td>44.1 kHz or more</td></tr>
+            <tr><td>Filter</td><td>none</td><td>about 1–20 kHz</td></tr>
+            <tr><td>Pulse spacing</td><td>15–80 ms</td><td>under 25 ms</td></tr>
+            <tr><td>Pulses per burst</td><td>4 or more</td><td>7 to 200</td></tr>
+            <tr><td>Output</td><td>caption per burst</td><td>rating per 120 s recording</td></tr>
+            <tr><td>Sensor mount</td><td>piezo under the strip</td><td>magnet on a pinned waveguide</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:1.2rem">Further probes under review: termites and wood borers in timber, insects in stored grain, and larvae in insect-rearing trays.</p>
+  </section>
+
+  <section class="section wrap" id="build" aria-labelledby="build-title">
+    <div class="section-head">
+      <h2 id="build-title">Build kit</h2>
+      <p>Both versions share the same software and detector. The ant bench kit records a sender bridge and its frame on two channels and replays clips into a receiver bridge. The palm probe kit takes the same electronics into an orchard with a trunk waveguide and battery power.</p>
+    </div>
+    <div class="controls"><label class="field">Kit version<select id="variant"></select></label></div>
+    <div class="verdict" id="variant-note" hidden style="margin:0 0 1.5rem"></div>
+    <div class="table-scroll"><table class="data" id="bom"></table></div>
+    <p class="muted small" style="margin-top:1rem">Prices are planning estimates from typical 2026 retail listings, excluding shipping and import duty to Egypt. Confirm with the supplier before ordering.</p>
+    <div class="two-col" style="margin-top:4rem">
+      <div>
+        <h3 style="margin-bottom:1rem">Assembly</h3>
+        <ol class="steps">
+          <li><div><h3>Do the $5 check first</h3><p>Press one piezo to a thin wooden strip, plug it into a laptop and open the lab in <em>Real wood</em> mode. Single taps must stay quiet; fast fingernail drumming must raise the alarm.</p></div></li>
+          <li><div><h3>Build the bridges</h3><p>Suspend two veneer strips (start from about 61 × 2.5 cm, 0.5 mm thick) on separate supports. Mark the pickup spot, the camera field and the receiver zone.</p></div></li>
+          <li><div><h3>Mount the pickups</h3><p>Print <code>probe-clip.scad</code> in PETG. Clip the main piezo under the sender strip and the reference piezo on its frame, at the same pressure every time.</p></div></li>
+          <li><div><h3>Wire the interface</h3><p>Piezo to buffer to input 1 (bridge) and input 2 (frame). Set fixed gain; turn off any automatic gain or noise suppression.</p></div></li>
+          <li><div><h3>Fit the exciter</h3><p>Glue or clamp the exciter to the receiver strip and drive it from the small amplifier. Record where on the strip it sits.</p></div></li>
+          <li><div><h3>Record the empty bench</h3><p>Before any ants: quiet wood, footsteps, cables, fans, and the full procedure on an empty bridge. These are the sounds most likely to fool the detector.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Kit files</h3>
+        <ul class="files" id="files"><li>Loading file list</li></ul>
+        <div class="actions"><a class="btn" href="./kit/README.md">Read the manual</a><a class="btn" href="./kit/field-protocol.md">Field protocol</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="wiring" aria-labelledby="wiring-title">
+    <div class="section-head"><h2 id="wiring-title">Wiring</h2><p>Ant bench kit shown. In the palm kit the bridge pickup is replaced by the waveguide sensor and the exciter is left out.</p></div>
+    <div class="wiring">
+      <svg viewBox="0 0 900 330" role="img" aria-label="Wiring: bridge piezo and frame piezo each pass through a buffer into inputs 1 and 2 of a USB audio interface connected to a Raspberry Pi or laptop; the interface output drives an amplifier and an exciter on the receiver bridge.">
+        <rect x="40" y="30" width="200" height="74" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="140" y="62" text-anchor="middle">Bridge piezo</text><text x="140" y="82" text-anchor="middle" class="sub">under the sender strip</text>
+        <rect x="40" y="130" width="200" height="74" rx="10" fill="#2b2559" stroke="#b9b0c9"/>
+        <text x="140" y="162" text-anchor="middle">Frame piezo</text><text x="140" y="182" text-anchor="middle" class="sub">reference channel</text>
+        <rect x="290" y="30" width="130" height="174" rx="10" fill="#2b2559" stroke="#7b3fe4"/>
+        <text x="355" y="110" text-anchor="middle">Buffers</text><text x="355" y="130" text-anchor="middle" class="sub">high impedance</text>
+        <rect x="470" y="60" width="180" height="120" rx="14" fill="#211c45" stroke="#e2457e" stroke-width="2"/>
+        <text x="560" y="112" text-anchor="middle">USB audio interface</text><text x="560" y="132" text-anchor="middle" class="sub">2 in · 24-bit · 48 kHz</text>
+        <rect x="700" y="60" width="170" height="120" rx="14" fill="#211c45" stroke="#5fd4cf"/>
+        <text x="785" y="112" text-anchor="middle">Raspberry Pi 5</text><text x="785" y="132" text-anchor="middle" class="sub">or a laptop · USB</text>
+        <rect x="470" y="236" width="180" height="70" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="560" y="266" text-anchor="middle">Amplifier</text><text x="560" y="286" text-anchor="middle" class="sub">from interface output</text>
+        <rect x="700" y="236" width="170" height="70" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="785" y="266" text-anchor="middle">Exciter</text><text x="785" y="286" text-anchor="middle" class="sub">on the receiver strip</text>
+        <path d="M240 67 H290" stroke="#f6a43a" stroke-width="2" fill="none"/>
+        <path d="M240 167 H290" stroke="#b9b0c9" stroke-width="2" fill="none"/>
+        <path d="M420 95 H470" stroke="#f6a43a" stroke-width="2" fill="none"/><text x="428" y="88" class="sub">in 1</text>
+        <path d="M420 150 H470" stroke="#b9b0c9" stroke-width="2" fill="none"/><text x="428" y="143" class="sub">in 2</text>
+        <path d="M650 120 H700" stroke="#5fd4cf" stroke-width="2" fill="none"/>
+        <path d="M560 180 V236" stroke="#f6a43a" stroke-width="2" fill="none"/><text x="568" y="214" class="sub">line out</text>
+        <path d="M650 271 H700" stroke="#f6a43a" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section wrap" id="software" aria-labelledby="software-title">
+    <div class="two-col">
+      <div>
+        <h2 id="software-title">Software</h2>
+        <p class="muted">The lab is plain HTML and JavaScript with no install and no network. The signal code and the streaming detector are pure functions with seven automated tests that run without hardware.</p>
+        <p class="muted">Recordings export as WAV; the event log and trial results export as CSV, so a session can be checked by someone who was not there.</p>
+      </div>
+<pre><code># run the lab on any computer
+cd drumline/lab
+python -m http.server 8765    # then open http://localhost:8765
+
+# check the detector, no hardware needed
+node --test tests/            # 7 checks
+
+# in the lab
+#  Real wood (mic) → raise input gain until a tap
+#  reaches half the trace, then drum with a fingernail</code></pre>
+    </div>
+  </section>
+
+  <section class="section wrap" id="study" aria-labelledby="study-title">
+    <div class="section-head"><h2 id="study-title">Running the first study</h2><p>One species, one surface, one message: carpenter-ant alarm drumming on wood, with an entomologist who keeps colonies.</p></div>
+    <ol class="steps">
+      <li><div><h3>Record the empty bench</h3><p>Measure how often the detector fires when nothing biological happens, including the full procedure on an empty bridge.</p></div></li>
+      <li><div><h3>Confirm senders on video</h3><p>One person marks drumming from video with the trace hidden; another marks pulses with the video hidden. Compare their times.</p></div></li>
+      <li><div><h3>Hold out whole sessions</h3><p>Tune on some colonies, test on others. Report detection rate, precision and false alarms per hour.</p></div></li>
+      <li><div><h3>Ask receivers, blind</h3><p>Randomly play natural bursts from several senders, matched taps or silence. Choose the main outcome in advance: change in time frozen.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="two-col">
+      <div><h2 id="limits-title">What it cannot tell you</h2></div>
+      <ul class="limits">
+        <li>The ants in the lab are a toy model. Trial results in the lab show the instrument works, not what real ants do.</li>
+        <li>Detector settings are placeholders until tuned on video-confirmed recordings and tested on sessions they never saw.</li>
+        <li>The replay level is a software gain. What a receiver feels depends on the strip, the exciter and its position, and needs calibration.</li>
+        <li>For palms, a rating means activity that warrants inspection. It is not a diagnosis, and early infestations are the hardest to hear.</li>
+        <li>The species in the key ant study lives in North America. In Egypt a local species' drumming must be documented first.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech · Drumline</strong><br>Concept. Software lab working; hardware and field validation pending.</span>
+    <span><a href="/">All products</a></span>
+  </div>
+</footer>
+</body>
+</html>

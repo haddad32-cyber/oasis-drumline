@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drumline Lab — ants are talking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Drumline <span>Lab</span></h1>
+      <p>ants are talking — an alarm-drumming translator for carpenter ants on wood</p>
+    </div>
+    <div id="modeBadge" class="badge sim">SIMULATED ANTS</div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="panel arena-wrap">
+        <canvas id="arena"></canvas>
+        <div class="hint" id="arenaHint">Click an ant on Bridge 1 to make it drum.</div>
+      </div>
+
+      <div id="caption" class="caption idle">
+        <div class="caption-main">Listening to the wood…</div>
+        <div class="caption-sub">No drumming detected yet.</div>
+      </div>
+
+      <div class="panel">
+        <canvas id="traces"></canvas>
+      </div>
+
+      <div class="panel log">
+        <div class="log-head">
+          <h3>Event log</h3>
+          <div class="mark">
+            <input id="markNote" type="text" placeholder="Note for this moment (e.g. ‘ant 3 grooming’)">
+            <button id="btnMark">Mark event</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="logTable"><thead><tr><th>Clock</th><th>t (s)</th><th>Type</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel ctl">
+        <h3>Source</h3>
+        <div class="seg">
+          <button id="srcSim" class="on">Simulated ants</button>
+          <button id="srcMic">Real wood (mic)</button>
+        </div>
+        <div id="micBox" class="hidden">
+          <label>Input gain <output id="gainOut">10×</output><input id="gain" type="range" min="1" max="100" value="10"></label>
+          <p class="small">Plug a piezo contact pickup into the mic / line-in and press it to thin wood. The detector runs on that signal.</p>
+        </div>
+        <p id="micMsg" class="small warn hidden"></p>
+        <div id="simBox">
+          <button id="btnDisturb" class="primary">Disturb a sender ant</button>
+          <label class="check"><input id="ambient" type="checkbox" checked> Background knocks &amp; footsteps</label>
+        </div>
+      </div>
+
+      <div class="panel ctl">
+        <h3>Recorder</h3>
+        <div class="row">
+          <button id="btnRec">● Record</button>
+          <button id="btnReplay" disabled>▶ Replay to Bridge 2</button>
+        </div>
+        <p class="small" id="recInfo">No recording yet.</p>
+        <label>Replay level <output id="lvlOut">1.5×</output><input id="level" type="range" min="0.2" max="4" step="0.1" value="1.5"></label>
+        <label class="check"><input id="hear" type="checkbox" checked> Play replays through speakers / actuator</label>
+        <button id="btnWav" disabled>Save recording (.wav)</button>
+      </div>
+
+      <div class="panel ctl">
+        <h3>Blinded trial</h3>
+        <p class="small" id="trialHelp">Needs one detected drum clip. The app secretly plays that clip, matched artificial taps, or silence to Bridge 2. Watch, score, then reveal.</p>
+        <button id="btnTrial" class="primary" disabled>Start hidden trial</button>
+        <div id="scoreBox" class="hidden">
+          <p class="small">What did the Bridge 2 ants do?</p>
+          <div class="row three">
+            <button data-score="froze">Froze</button>
+            <button data-score="ran">Ran</button>
+            <button data-score="nothing">No change</button>
+          </div>
+        </div>
+        <div class="table-wrap small-table"><table id="trialTable"><thead><tr><th>#</th><th>You saw</th><th>Played</th><th>F</th><th>R</th><th>V</th></tr></thead><tbody></tbody></table></div>
+        <div id="trialSummary" class="small"></div>
+      </div>
+
+      <div class="panel ctl">
+        <h3>Detector</h3>
+        <label>Threshold <output id="thrOut">0.25</output><input id="thr" type="range" min="0.02" max="0.8" step="0.01" value="0.25"></label>
+        <label>Min pulse spacing <output id="minOut">15 ms</output><input id="minGap" type="range" min="5" max="50" value="15"></label>
+        <label>Max pulse spacing <output id="maxOut">80 ms</output><input id="maxGap" type="range" min="40" max="250" value="80"></label>
+        <label>Min pulses per burst <output id="cntOut">4</output><input id="minPulses" type="range" min="2" max="12" value="4"></label>
+        <p class="small">Defaults are placeholders, not published values. Tune them on real recordings.</p>
+      </div>
+
+      <div class="panel ctl">
+        <h3>Bridge 2 responses</h3>
+        <div class="stats">
+          <div><b id="stFreeze">0</b><span>froze</span></div>
+          <div><b id="stRun">0</b><span>ran</span></div>
+          <div><b id="stVisit">0</b><span>visited source</span></div>
+          <div><b id="stSpont">0</b><span>spontaneous pauses</span></div>
+        </div>
+        <div class="row">
+          <button id="btnCsv">Events .csv</button>
+          <button id="btnTrialCsv">Trials .csv</button>
+        </div>
+      </div>
+
+      <p class="disclaimer">Ant behaviour here is a toy model for testing the instrument. It is not data. Real translations need real ants, blinded playback, and many colonies.</p>
+    </aside>
+  </main>
+
+  <script src="js/dsp.js"></script>
+  <script src="js/detector.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

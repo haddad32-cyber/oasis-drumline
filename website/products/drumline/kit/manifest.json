@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "BOM.csv",
+      "bytes": 3191
+    },
+    {
+      "path": "README.md",
+      "bytes": 4177
+    },
+    {
+      "path": "field-protocol.md",
+      "bytes": 3752
+    },
+    {
+      "path": "probe-clip.scad",
+      "bytes": 1835
+    }
+  ]
+}

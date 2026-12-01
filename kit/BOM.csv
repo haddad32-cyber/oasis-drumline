@@ -1,0 +1,22 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Ant bench kit,A1,Piezo disc contact pickups,"27 mm brass piezo discs with leads; one under the sender strip, one on the frame, spares",4,1,3,Electronics distributor or marketplace
+Ant bench kit,A2,Piezo buffer preamplifier,"High-impedance (≥1 MΩ) JFET or op-amp buffer board, 9 V or USB powered; one per pickup",2,8,25,Electronics distributor
+Ant bench kit,A3,Two-channel USB audio interface,"2 inputs with Hi-Z/instrument mode, 24-bit, 48 kHz, manual gain, line output",1,70,130,Music equipment retailer
+Ant bench kit,A4,Raspberry Pi 5 (4 GB),Or use any laptop running the lab in a browser,1,60,80,Official Raspberry Pi reseller
+Ant bench kit,A5,microSD card 64 GB,"A2 class, for Raspberry Pi OS and recordings",1,10,18,Electronics retailer
+Ant bench kit,A6,USB-C power supply 27 W,Official Raspberry Pi 5 supply,1,12,16,Official Raspberry Pi reseller
+Ant bench kit,A7,Wood veneer strips,"Douglas fir or similar, about 0.5 mm thick; cut to about 61 × 2.5 cm; label each strip",1,10,25,Craft or timber supplier
+Ant bench kit,A8,Surface exciter (actuator),"10 W, 4–8 Ω tactile exciter to drive the receiver strip",1,10,30,Audio parts supplier
+Ant bench kit,A9,Small class-D amplifier board,"2 × 15 W, 12 V, with volume control",1,8,20,Electronics distributor
+Ant bench kit,A10,Close-focus USB webcam,"1080p, manual focus to 10 cm or closer, for confirming which ant drums",1,30,70,Electronics retailer
+Ant bench kit,A11,Bench supports and clamps,"Two stands per strip, clamps, 3D-printed probe clips in PETG (probe-clip.scad)",1,15,30,Hardware store / 3D print
+Palm probe kit (field study),P1,Contact vibration sensor,"Accelerometer or piezo contact sensor with magnet mount, flat response to at least 20 kHz",1,,,Acoustic-emission sensor supplier (request a quote)
+Palm probe kit (field study),P2,Waveguide pin and ferrule,"1.5–2 mm titanium or stainless drill bit inserted near the suspected site, with a 2 cm metal ferrule clamped to it",3,8,20,Tool supplier
+Palm probe kit (field study),P3,Two-channel USB audio interface,"2 inputs, 24-bit, 48 kHz or more, manual gain; channel 2 for a reference sensor",1,70,130,Music equipment retailer
+Palm probe kit (field study),P4,Raspberry Pi 5 (4 GB),Runs recording and rating in the orchard; phone connects to its browser UI,1,60,80,Official Raspberry Pi reseller
+Palm probe kit (field study),P5,microSD card 128 GB,"A2 class, for 120 s recordings per tree position",1,15,25,Electronics retailer
+Palm probe kit (field study),P6,USB-C power bank,"20,000 mAh with USB-C PD output able to run the Pi 5",1,30,60,Electronics retailer
+Palm probe kit (field study),P7,Field enclosure,"3D-printed in ASA or PETG, with sun hood and cable glands",1,10,25,3D print
+Palm probe kit (field study),P8,Closed-back headphones,For listening to each recording as it is made,1,20,45,Electronics retailer
+Palm probe kit (field study),P9,Handheld anemometer,To log wind speed with every recording; wind is the main source of false alarms,1,15,35,Hardware or weather supplier
+Palm probe kit (field study),P10,GPS or phone app,"To record each tree's position; a phone is enough",1,0,0,Existing phone
