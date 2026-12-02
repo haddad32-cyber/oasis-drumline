@@ -18,6 +18,24 @@ const DRUMLINE = {
   facts: { "Ant bench kit": "$245–480", "Palm probe kit": "$245–460 + sensor" },
 };
 
+const WOOL_RIDGE = {
+  id: "wool-ridge",
+  name: "Wool Ridge",
+  subject: "Wool planting strips for potatoes",
+  stage: "Research prototype · bench test pending",
+  stageColor: "#789764",
+  summary: "Two sheep-wool strips are shaped for a drip-irrigated potato ridge. Grade the harvest and measure the water and labour to decide whether a strip earns its place.",
+  url: "/products/wool-ridge/",
+  visual: "woolRidge",
+  facts: { "Build kit": "2 cut patterns", "Field data": "Awaiting first trial" },
+};
+
+const WOOL_VISUAL = `const visuals = {
+  woolRidge(canvas) {
+    canvas.style.background = 'center / contain no-repeat url("/products/wool-ridge/ridge.svg")';
+    return () => {};
+  },`;
+
 const VISUAL = `import { drawDrumline } from "/products/drumline/hero.js";
 const visuals = {
   // An ant drums on a wooden strip; the trace shows the burst the detector names.
@@ -48,6 +66,11 @@ export default {
         if (Array.isArray(data.products) && !data.products.some((p) => p.id === "drumline")) {
           data.products.push(DRUMLINE);
         }
+        if (Array.isArray(data.products) && !data.products.some(p =>
+          p.id === WOOL_RIDGE.id || ["/products/wool-ridge", "/products/wool-ridge/"].includes(p.url)
+        )) {
+          data.products.push(WOOL_RIDGE);
+        }
         return new Response(JSON.stringify(data, null, 2), { status: 200, headers: withHeaders(res, "application/json; charset=utf-8") });
       } catch {
         return new Response(text, { status: res.status, headers: res.headers });
@@ -60,6 +83,9 @@ export default {
       let js = await res.text();
       if (!js.includes("drawDrumline") && js.includes("const visuals = {")) {
         js = js.replace("const visuals = {", VISUAL);
+      }
+      if (!js.includes("woolRidge(canvas)") && js.includes("const visuals = {")) {
+        js = js.replace("const visuals = {", WOOL_VISUAL);
       }
       return new Response(js, { status: 200, headers: withHeaders(res, "text/javascript; charset=utf-8") });
     }
