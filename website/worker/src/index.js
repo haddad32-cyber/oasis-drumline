@@ -33,9 +33,9 @@ const WOOL_RIDGE = {
 const KID_CALL = {
   id: "kid-call",
   name: "Kid Call",
-  subject: "Goat calls · synthetic tone illustration",
+  subject: "Newborn goat calls",
   stage: "Research prototype · field study pending",
-  stageColor: "#75cca8",
+  stageColor: "#f6a43a",
   summary: "A phone compares a newborn goat's bleat with enrolled calls. A handler checks a candidate and follows an independently verified record to its dam. The listening lab uses synthetic tones.",
   url: "/products/kid-call/",
   visual: "kidCall",
@@ -44,26 +44,8 @@ const KID_CALL = {
 
 const KID_VISUAL = `const visuals = {
   kidCall(canvas) {
-    const ctx = canvas.getContext("2d");
-    let previousSize;
-    return () => {
-      const w = canvas.width, h = canvas.height;
-      if (w + ":" + h === previousSize) return;
-      previousSize = w + ":" + h;
-      ctx.fillStyle = "#132b2e";
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "#a7f3c3";
-      ctx.lineWidth = Math.max(1.5, w / 260);
-      ctx.beginPath();
-      for (let x = 0; x <= w; x++) {
-        const t = x / w;
-        const envelope = Math.sin(Math.PI * t) ** 2;
-        const y = h * (0.5 + 0.3 * envelope * Math.sin(t * 85 + t * t * 20));
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    };
+    canvas.style.background = 'center / contain no-repeat url("/products/kid-call/kid-call.svg")';
+    return () => {};
   },`;
 
 const WOOL_VISUAL = `const visuals = {
