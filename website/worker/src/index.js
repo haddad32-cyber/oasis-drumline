@@ -17,7 +17,7 @@ const DRUMLINE = {
   visual: "vibration",
   domain: "insects",
   readiness: "concept",
-  facts: { "Parts (USD)": "$245–480 ant bench · $245–460 + sensor palm probe", "Core hardware": "Contact vibration pickup" },
+  facts: { "Est. BOM cost (USD)": "$245–480 ant bench · $245–460 + sensor palm probe", "Core hardware / setup": "Contact vibration pickup" },
 };
 
 const WOOL_RIDGE = {
@@ -31,7 +31,7 @@ const WOOL_RIDGE = {
   visual: "woolRidge",
   domain: "crops",
   readiness: "prototype",
-  facts: { "Parts (USD)": "Not yet priced · raw wool, no electronics", "Core hardware": "None · 2 wool strip cut patterns" },
+  facts: { "Est. BOM cost (USD)": "Raw wool, no electronics · local quote needed", "Core hardware / setup": "None · 2 wool strip cut patterns" },
 };
 
 const KID_CALL = {
@@ -45,7 +45,7 @@ const KID_CALL = {
   visual: "kidCall",
   domain: "livestock",
   readiness: "prototype",
-  facts: { "Parts (USD)": "A phone you already own", "Core hardware": "Phone only" },
+  facts: { "Est. BOM cost (USD)": "$0 extra · uses a phone you own", "Core hardware / setup": "Phone only" },
 };
 
 const KID_VISUAL = `const visuals = {
