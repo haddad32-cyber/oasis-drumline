@@ -15,7 +15,9 @@ const DRUMLINE = {
     "A contact pickup hears vibration travelling through wood. First it listens to carpenter ants raising the alarm and replays it to other ants to check the translation; next it listens for red palm weevil larvae feeding inside date palms.",
   url: "/products/drumline/",
   visual: "vibration",
-  facts: { "Ant bench kit": "$245–480", "Palm probe kit": "$245–460 + sensor" },
+  domain: "insects",
+  readiness: "concept",
+  facts: { "Parts (USD)": "$245–480 ant bench · $245–460 + sensor palm probe", "Core hardware": "Contact vibration pickup" },
 };
 
 const WOOL_RIDGE = {
@@ -27,7 +29,9 @@ const WOOL_RIDGE = {
   summary: "Two sheep-wool strips are shaped for a drip-irrigated potato ridge. Grade the harvest and measure the water and labour to decide whether a strip earns its place.",
   url: "/products/wool-ridge/",
   visual: "woolRidge",
-  facts: { "Build kit": "2 cut patterns", "Field data": "Awaiting first trial" },
+  domain: "crops",
+  readiness: "prototype",
+  facts: { "Parts (USD)": "Not yet priced · raw wool, no electronics", "Core hardware": "None · 2 wool strip cut patterns" },
 };
 
 const KID_CALL = {
@@ -39,7 +43,9 @@ const KID_CALL = {
   summary: "A phone compares a newborn goat's bleat with enrolled calls. A handler checks a candidate and follows an independently verified record to its dam. The listening lab uses synthetic tones.",
   url: "/products/kid-call/",
   visual: "kidCall",
-  facts: { "First test": "Phone only", "Field accuracy": "Unmeasured" },
+  domain: "livestock",
+  readiness: "prototype",
+  facts: { "Parts (USD)": "A phone you already own", "Core hardware": "Phone only" },
 };
 
 const KID_VISUAL = `const visuals = {
