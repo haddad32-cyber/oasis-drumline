@@ -127,7 +127,24 @@
     <p class="muted small" style="margin-top:1.2rem">Further probes under review: termites and wood borers in timber, insects in stored grain, and larvae in insect-rearing trays.</p>
   </section>
 
-  <section class="section wrap" id="build" aria-labelledby="build-title">
+  <!-- oa:basis -->
+<section class="oa-basis" id="basis" aria-labelledby="basis-title">
+<h2 id="basis-title">Scientific basis</h2>
+<p><strong>What it measures and why it works.</strong> Many insects make vibrations that travel through solid material. Carpenter ants drum on wood when disturbed, and nestmates that pick up those vibrations freeze or run [<a href="#ref-1">1</a>]. Red palm weevil larvae chew inside date palm trunks out of sight, and their feeding sounds carry through the palm tissue. A piezoelectric contact sensor has picked these up, with detections checked against dissected trees [<a href="#ref-2">2</a>]. Signal analysis has also told weevil larvae apart from another borer in working Saudi orchards, by the timing of their sound pulses [<a href="#ref-3">3</a>].</p>
+<p><strong>Why these sensors.</strong> Drumline uses brass piezo discs pressed against the wood or trunk with a printed clip, a high-impedance buffer, and a 24-bit audio interface with fixed gain and no noise suppression. The record stays faithful to what the wood carried. The detector looks for trains of short pulses rather than loudness, because timing is what separates insect activity from background noise [<a href="#ref-3">3</a>].</p>
+<p><strong>What it cannot tell you yet.</strong> Drumline is a concept and has not been tested on palms. Published detection rates are modest early in infestation, when control matters most [<a href="#ref-2">2</a>]. Sound fades and distorts with distance from the sensor [<a href="#ref-4">4</a>], and wind is the main source of false alarms outdoors [<a href="#ref-5">5</a>]. The planned orchard study scores detections and false alarms separately, against independently assessed trees, including noisy healthy controls.</p>
+<h3>References</h3>
+<ol>
+<li id="ref-1">Renyard A, Gries G (2024). Bimodal alarm signals modulate responses to monomodal alarm signals in Camponotus modoc carpenter ants. <em>Insect Science</em>. <a href="https://doi.org/10.1111/1744-7917.13375">doi:10.1111/1744-7917.13375</a></li>
+<li id="ref-2">Hetzroni A, Soroker V, Cohen Y (2016). Toward practical acoustic red palm weevil detection. <em>Computers and Electronics in Agriculture</em>. <a href="https://doi.org/10.1016/j.compag.2016.03.018">doi:10.1016/j.compag.2016.03.018</a></li>
+<li id="ref-3">Mankin RW, Al-Ayedh HY, Aldryhim Y, Rohde B (2016). Acoustic Detection of Rhynchophorus ferrugineus (Coleoptera: Dryophthoridae) and Oryctes elegans (Coleoptera: Scarabaeidae) in Phoenix dactylifera (Arecales: Arecacae) Trees and Offshoots in Saudi Arabian Orchards. <em>Journal of Economic Entomology</em>. <a href="https://doi.org/10.1093/jee/tov398">doi:10.1093/jee/tov398</a></li>
+<li id="ref-4">Jalinas J, Güerri-Agulló B, Dosunmu OG, Haseeb M, Lopez-Llorca LV, Mankin RW (2019). Acoustic Signal Applications in Detection and Management of Rhynchophorus spp. in Fruit-Crops and Ornamental Palms. <em>Florida Entomologist</em>. <a href="https://doi.org/10.1653/024.102.0303">doi:10.1653/024.102.0303</a></li>
+<li id="ref-5">Ashry I, Wang B, Mao Y, Sait M, Guo Y, Al-Fehaid Y (2022). CNN–Aided Optical Fiber Distributed Acoustic Sensing for Early Detection of Red Palm Weevil: A Field Experiment. <em>Sensors</em>. <a href="https://doi.org/10.3390/s22176491">doi:10.3390/s22176491</a></li>
+</ol>
+<p class="oa-cite"><strong>Cite this:</strong> Haddad H. Drumline: vibration listening for hidden insect pests and ant alarm drumming (v0.1.0) [Software]. Oasis Agritech. <a href="https://github.com/oasisagritech/oasis-drumline">https://github.com/oasisagritech/oasis-drumline</a> (DOI pending)</p>
+</section>
+<!-- /oa:basis -->
+<section class="section wrap" id="build" aria-labelledby="build-title">
     <div class="section-head">
       <h2 id="build-title">Build kit</h2>
       <p>Both versions share the same software and detector. The ant bench kit records a sender bridge and its frame on two channels and replays clips into a receiver bridge. The palm probe kit takes the same electronics into an orchard with a trunk waveguide and battery power.</p>
